@@ -46,13 +46,9 @@ The static bundle is generated in `out/`.
 
 ## Cloudflare Pages Deployment
 
-- **Framework preset:** `Next.js (Static HTML Export)`
-- **Build command:** `npm run build`
-- **Build output directory:** `out`
-- **Environment variable:** `NODE_VERSION=22` (also pinned in `.node-version`)
+- Framework preset: `Next.js (Static HTML Export)`
+- Build command: `npm run build`
+- Build output directory: `out`
+- Environment variable: `NODE_VERSION=22` (pinned in `.node-version`)
 
-Static security and cache headers are defined in `public/_headers`.
-
-- **Environment variable:** `NODE_VERSION=22` (also pinned in `.node-version`)
-
-Static security and cache headers are defined in `public/_headers`.
+Static security and cache headers are configured in `public/_headers`.
