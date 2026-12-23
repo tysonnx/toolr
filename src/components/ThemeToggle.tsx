@@ -21,9 +21,9 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle light and dark theme"
-      title="Toggle theme"
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 transition hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-white/[0.08] dark:bg-[#131317] dark:text-zinc-400 dark:hover:border-white/[0.16] dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+      aria-label="Toggle Obsidian dark and Alabaster light theme"
+      title="Obsidian / Alabaster theme"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#475569] transition hover:border-[#4F46E5]/50 hover:text-[#4F46E5] dark:border-[#1F2633] dark:bg-[#121620] dark:text-[#94A0B8] dark:hover:border-[#6366F1]/50 dark:hover:text-[#818CF8]"
     >
       <Sun className="hidden h-4 w-4 dark:block" />
       <Moon className="block h-4 w-4 dark:hidden" />

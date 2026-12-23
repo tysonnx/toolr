@@ -58,8 +58,8 @@ export default function GlobalPaste() {
   if (!notice) return null;
 
   return (
-    <div className="fixed bottom-[max(5rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-4 z-50 flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 shadow-lg sm:right-5 dark:border-white/[0.1] dark:bg-[#131317] dark:text-zinc-200">
-      <Clipboard className="h-3.5 w-3.5 text-emerald-500" />
+    <div className="fixed bottom-[max(5rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-4 z-50 flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] shadow-lg sm:right-5 dark:border-[#1F2633] dark:bg-[#121620] dark:text-[#F3F5F8]">
+      <Clipboard className="h-3.5 w-3.5 text-[#4F46E5] dark:text-[#818CF8]" />
       {notice}
     </div>
   );

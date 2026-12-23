@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Search, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Search } from "lucide-react";
 import { TOOLS } from "@/config/tools";
 import { CATEGORY_ACCENTS, CATEGORY_LABELS } from "@/lib/categoryMeta";
 import { renderToolIcon } from "@/lib/toolIcons";
@@ -12,9 +12,7 @@ export default function CommandPalette() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const router = useRouter();
-  const pathname = usePathname();
   const modalInputRef = useRef<HTMLInputElement>(null);
-  const isHome = pathname === "/";
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -44,9 +42,6 @@ export default function CommandPalette() {
   const handleQueryChange = (value: string) => {
     setQuery(value);
     setActiveIndex(0);
-    if (isHome) {
-      window.dispatchEvent(new CustomEvent("toolr:search", { detail: value }));
-    }
   };
 
   const filtered = useMemo(() => {
@@ -73,53 +68,18 @@ export default function CommandPalette() {
 
   return (
     <>
-      <div className="relative flex w-full max-w-xl items-center">
-        <Search className="pointer-events-none absolute left-3 h-4 w-4 shrink-0 text-zinc-400 sm:left-3.5 dark:text-zinc-500" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => {
-            const val = e.target.value;
-            handleQueryChange(val);
-            if (!isHome && val.length > 0 && !open) {
-              setOpen(true);
-            }
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !open && shown.length > 0 && query.trim()) {
-              e.preventDefault();
-              if (!isHome) {
-                navigateTo(shown[0].slug);
-              } else {
-                setOpen(true);
-              }
-            }
-          }}
-          placeholder="Search tools..."
-          aria-label="Search tools"
-          className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-9 pr-9 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition hover:border-zinc-300 focus:border-emerald-500 focus:bg-white sm:pl-10 sm:pr-28 dark:border-white/[0.08] dark:bg-[#131317] dark:text-zinc-100 dark:placeholder-zinc-500 dark:hover:border-white/[0.16] dark:focus:border-emerald-500/60"
-        />
-        <div className="absolute right-2.5 flex items-center gap-1.5">
-          {query && (
-            <button
-              type="button"
-              onClick={() => handleQueryChange("")}
-              aria-label="Clear search"
-              className="rounded p-1 text-zinc-400 transition hover:bg-zinc-200/70 hover:text-zinc-700 dark:hover:bg-white/[0.08] dark:hover:text-zinc-200"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            title="Open command palette"
-            className="hidden shrink-0 rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-xs text-zinc-500 transition hover:border-zinc-300 hover:text-zinc-800 sm:inline-block dark:border-white/[0.1] dark:bg-[#0b0b0e] dark:text-zinc-400 dark:hover:border-white/[0.2] dark:hover:text-zinc-200"
-          >
-            Ctrl K
-          </button>
-        </div>
-      </div>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Search tools (Ctrl+K)"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 text-xs font-medium text-[#475569] transition hover:border-[#4F46E5]/50 hover:text-[#0F172A] dark:border-[#1F2633] dark:bg-[#121620] dark:text-[#94A0B8] dark:hover:border-[#6366F1]/50 dark:hover:text-[#F3F5F8]"
+      >
+        <Search className="h-3.5 w-3.5 shrink-0" />
+        <span className="hidden sm:inline">Search</span>
+        <kbd className="hidden rounded-full border border-[#E2E8F0] bg-[#F8F9FC] px-2 py-0.5 font-mono text-[0.7rem] text-[#475569] sm:inline-block dark:border-[#1F2633] dark:bg-[#0B0D12] dark:text-[#94A0B8]">
+          Ctrl+K
+        </kbd>
+      </button>
 
       {open && (
         <div
@@ -129,7 +89,7 @@ export default function CommandPalette() {
           <div
             role="dialog"
             aria-label="Command palette"
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-white/[0.1] dark:bg-[#131317]"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl dark:border-[#1F2633] dark:bg-[#121620]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-zinc-200 px-4 py-3.5 dark:border-white/[0.08]">

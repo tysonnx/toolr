@@ -72,7 +72,7 @@ function renderMessageText(content: string, onNavigate: () => void) {
           key={i}
           href={linkMatch[2]}
           onClick={onNavigate}
-          className="font-medium text-emerald-700 underline decoration-emerald-500/40 underline-offset-2 transition hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
+          className="font-medium text-stone-900 underline decoration-stone-400/60 underline-offset-2 transition hover:text-stone-800 dark:text-zinc-200 dark:hover:text-zinc-100"
         >
           {linkMatch[1]}
         </Link>
@@ -80,7 +80,7 @@ function renderMessageText(content: string, onNavigate: () => void) {
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-zinc-900 dark:text-zinc-100">
+        <strong key={i} className="font-semibold text-stone-900 dark:text-zinc-100">
           {part.slice(2, -2)}
         </strong>
       );
@@ -248,11 +248,11 @@ export default function ZairaDrawer() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Toggle Zaira assistant"
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/95 px-4 py-2.5 text-sm font-medium text-zinc-900 shadow-lg shadow-zinc-900/10 backdrop-blur-md transition hover:border-emerald-500/60 hover:shadow-emerald-500/10 sm:right-5 dark:border-white/[0.12] dark:bg-[#131317]/95 dark:text-zinc-100 dark:shadow-black/50 dark:hover:border-emerald-500/50"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white/95 px-4 py-2.5 text-sm font-medium text-zinc-900 shadow-lg shadow-zinc-900/10 backdrop-blur-md transition hover:border-stone-900 hover:shadow-black/15 sm:right-5 dark:border-[#2E3749] dark:bg-[#121620]/95 dark:text-zinc-100 dark:shadow-black/50 dark:hover:border-white/[0.25]"
       >
-        <Sparkles className="h-4 w-4 text-emerald-500" />
+        <Sparkles className="h-4 w-4 text-stone-700 dark:text-zinc-200" />
         <span>Zaira</span>
-        <kbd className="hidden rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-xs text-zinc-500 sm:inline-block dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-zinc-400">
+        <kbd className="hidden rounded border border-[#E2E8F0] bg-zinc-50 px-1.5 py-0.5 font-mono text-xs text-zinc-500 sm:inline-block dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-zinc-400">
           Ctrl J
         </kbd>
       </button>
@@ -266,19 +266,19 @@ export default function ZairaDrawer() {
             role="dialog"
             aria-label="Zaira AI assistant"
             onClick={(e) => e.stopPropagation()}
-            className="flex h-dvh w-full max-w-md flex-col border-l border-zinc-200 bg-[#fafafa] shadow-2xl dark:border-white/[0.08] dark:bg-[#0b0b0e]"
+            className="flex h-dvh w-full max-w-md flex-col border-l border-[#E2E8F0] bg-[#F8F9FC] shadow-2xl dark:border-[#1F2633] dark:bg-[#0B0D12]"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-zinc-200 bg-white px-4 py-3.5 dark:border-white/[0.08] dark:bg-[#131317]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-4 py-3.5 dark:border-[#1F2633] dark:bg-[#121620]">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#CBD5E1] bg-stone-100 text-stone-800 dark:border-[#2E3749] dark:bg-white/[0.06] dark:text-zinc-200">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="text-base font-semibold leading-tight text-zinc-900 dark:text-zinc-100">
+                  <h2 className="text-base font-semibold leading-tight text-stone-900 dark:text-zinc-100">
                     Zaira
                   </h2>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-800 dark:text-zinc-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-100" />
                     {badgeLabel}
                   </span>
                 </div>
@@ -292,8 +292,8 @@ export default function ZairaDrawer() {
                   aria-label="Toggle Zaira settings"
                   className={`rounded-lg p-2 transition ${
                     showSettings
-                      ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
-                      : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+                      ? "bg-stone-100 text-stone-800 dark:bg-white/[0.12] dark:text-zinc-200"
+                      : "text-zinc-500 hover:bg-stone-200/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
                   }`}
                 >
                   <Settings2 className="h-4 w-4" />
@@ -308,7 +308,7 @@ export default function ZairaDrawer() {
                   }}
                   title="Clear conversation"
                   aria-label="Clear conversation"
-                  className="rounded-lg p-2 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+                  className="rounded-lg p-2 text-zinc-500 transition hover:bg-stone-200/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -317,7 +317,7 @@ export default function ZairaDrawer() {
                   onClick={() => setOpen(false)}
                   title="Close Zaira"
                   aria-label="Close Zaira"
-                  className="rounded-lg p-2 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+                  className="rounded-lg p-2 text-zinc-500 transition hover:bg-stone-200/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -325,7 +325,7 @@ export default function ZairaDrawer() {
             </div>
 
             {showSettings && (
-              <div className="max-h-[55%] space-y-4 overflow-y-auto border-b border-zinc-200 bg-white px-4 py-4 text-xs dark:border-white/[0.08] dark:bg-[#131317]">
+              <div className="max-h-[55%] space-y-4 overflow-y-auto border-b border-[#E2E8F0] bg-white px-4 py-4 text-xs dark:border-[#1F2633] dark:bg-[#121620]">
                 <div className="space-y-1.5">
                   <label className="font-medium text-zinc-700 dark:text-zinc-300">
                     Mode
@@ -345,8 +345,8 @@ export default function ZairaDrawer() {
                         onClick={() => updateConfig({ mode: m.id })}
                         className={`rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
                           config.mode === m.id
-                            ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/60 dark:bg-emerald-500/15 dark:text-emerald-300"
-                            : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-400 dark:hover:border-white/[0.16]"
+                            ? "border-stone-900 bg-stone-100 text-stone-900 dark:border-white/[0.25] dark:bg-white/[0.12] dark:text-zinc-100"
+                            : "border-[#E2E8F0] bg-zinc-50 text-zinc-600 hover:border-zinc-300 dark:border-[#1F2633] dark:bg-[#0B0D12] dark:text-zinc-400 dark:hover:border-white/[0.16]"
                         }`}
                       >
                         {m.label}
@@ -355,14 +355,14 @@ export default function ZairaDrawer() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 dark:border-white/[0.08] dark:bg-[#0b0b0e]">
+                <div className="flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-zinc-50 px-3 py-2 dark:border-[#1F2633] dark:bg-[#0B0D12]">
                   <span className="text-zinc-600 dark:text-zinc-400">
                     Chrome On-Device AI
                   </span>
                   <span
                     className={`inline-flex items-center gap-1.5 font-medium capitalize ${
                       chromeStatus === "ready"
-                        ? "text-emerald-600 dark:text-emerald-400"
+                        ? "text-stone-800 dark:text-zinc-200"
                         : chromeStatus === "downloadable"
                           ? "text-amber-600 dark:text-amber-400"
                           : "text-zinc-500 dark:text-zinc-400"
@@ -371,7 +371,7 @@ export default function ZairaDrawer() {
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
                         chromeStatus === "ready"
-                          ? "bg-emerald-500"
+                          ? "bg-zinc-100"
                           : chromeStatus === "downloadable"
                             ? "bg-amber-500"
                             : "bg-zinc-400"
@@ -397,8 +397,8 @@ export default function ZairaDrawer() {
                         onClick={() => applyPreset(key)}
                         className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                           config.preset === key
-                            ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/60 dark:bg-emerald-500/15 dark:text-emerald-300"
-                            : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-400"
+                            ? "border-stone-900 bg-stone-100 text-stone-900 dark:border-white/[0.25] dark:bg-white/[0.12] dark:text-zinc-100"
+                            : "border-[#E2E8F0] bg-zinc-50 text-zinc-600 hover:border-zinc-300 dark:border-[#1F2633] dark:bg-[#0B0D12] dark:text-zinc-400"
                         }`}
                       >
                         {PROVIDER_PRESETS[key].label}
@@ -418,7 +418,7 @@ export default function ZairaDrawer() {
                         updateConfig({ baseUrl: e.target.value, preset: "custom" })
                       }
                       placeholder="https://api.groq.com/openai/v1"
-                      className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xs text-zinc-900 outline-none focus:border-emerald-500 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-100"
+                      className="w-full rounded-lg border border-[#E2E8F0] bg-zinc-50 px-3 py-2 font-mono text-xs text-zinc-900 outline-none focus:border-stone-900 dark:border-[#1F2633] dark:bg-[#0B0D12] dark:text-zinc-100"
                     />
                   </div>
                   <div className="space-y-1">
@@ -429,7 +429,7 @@ export default function ZairaDrawer() {
                       value={config.model}
                       onChange={(e) => updateConfig({ model: e.target.value })}
                       placeholder="gemini-2.5-flash"
-                      className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xs text-zinc-900 outline-none focus:border-emerald-500 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-100"
+                      className="w-full rounded-lg border border-[#E2E8F0] bg-zinc-50 px-3 py-2 font-mono text-xs text-zinc-900 outline-none focus:border-stone-900 dark:border-[#1F2633] dark:bg-[#0B0D12] dark:text-zinc-100"
                     />
                   </div>
                   <div className="space-y-1">
@@ -442,7 +442,7 @@ export default function ZairaDrawer() {
                         value={config.apiKey}
                         onChange={(e) => updateConfig({ apiKey: e.target.value })}
                         placeholder="Optional for Ollama"
-                        className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-3 pr-9 font-mono text-xs text-zinc-900 outline-none focus:border-emerald-500 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-100"
+                        className="w-full rounded-lg border border-[#E2E8F0] bg-zinc-50 py-2 pl-3 pr-9 font-mono text-xs text-zinc-900 outline-none focus:border-stone-900 dark:border-[#1F2633] dark:bg-[#0B0D12] dark:text-zinc-100"
                       />
                       <button
                         type="button"
@@ -460,7 +460,7 @@ export default function ZairaDrawer() {
                   </div>
                 </div>
 
-                <p className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs leading-relaxed text-zinc-500 dark:border-white/[0.06] dark:bg-[#0b0b0e] dark:text-zinc-400">
+                <p className="rounded-lg border border-[#E2E8F0] bg-zinc-50 px-3 py-2 text-xs leading-relaxed text-zinc-500 dark:border-white/[0.06] dark:bg-[#0B0D12] dark:text-zinc-400">
                   Keys stay in <code className="font-mono">localStorage</code>. Requests go directly to the selected provider.
                 </p>
               </div>
@@ -470,10 +470,10 @@ export default function ZairaDrawer() {
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col justify-center space-y-5 py-6">
                   <div className="space-y-1.5 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#CBD5E1] bg-stone-100 text-stone-800 dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-zinc-200">
                       <Sparkles className="h-5 w-5" />
                     </div>
-                    <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-base font-semibold text-stone-900 dark:text-zinc-100">
                       Zaira
                     </h3>
                     <p className="mx-auto max-w-xs text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -490,7 +490,7 @@ export default function ZairaDrawer() {
                         key={prompt}
                         type="button"
                         onClick={() => sendMessage(prompt)}
-                        className="flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-left text-xs text-zinc-700 transition hover:border-emerald-400/70 hover:text-zinc-900 dark:border-white/[0.08] dark:bg-[#131317] dark:text-zinc-300 dark:hover:border-emerald-500/45 dark:hover:text-zinc-100"
+                        className="flex w-full items-center justify-between rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-left text-xs text-zinc-700 transition hover:border-stone-500 hover:text-zinc-900 dark:border-[#1F2633] dark:bg-[#121620] dark:text-zinc-300 dark:hover:border-white/[0.25] dark:hover:text-zinc-100"
                       >
                         <span>{prompt}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
@@ -511,8 +511,8 @@ export default function ZairaDrawer() {
                         <div
                           className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
                             msg.role === "user"
-                              ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950"
-                              : "border border-zinc-200 bg-white text-zinc-700 dark:border-white/[0.08] dark:bg-[#131317] dark:text-zinc-300"
+                              ? "bg-[#4F46E5] text-white dark:bg-[#6366F1] dark:text-white"
+                              : "border border-[#E2E8F0] bg-white text-zinc-700 dark:border-[#1F2633] dark:bg-[#121620] dark:text-zinc-300"
                           }`}
                         >
                           {msg.role === "assistant"
@@ -538,7 +538,7 @@ export default function ZairaDrawer() {
                                   key={tool.slug}
                                   href={`/tools/${tool.slug}`}
                                   onClick={() => setOpen(false)}
-                                  className={`flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-2.5 no-underline transition ${accent.hoverBorder} dark:border-white/[0.08] dark:bg-[#131317]`}
+                                  className={`flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white p-2.5 no-underline transition ${accent.hoverBorder} dark:border-[#1F2633] dark:bg-[#121620]`}
                                 >
                                   <span
                                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${accent.badge}`}
@@ -547,7 +547,7 @@ export default function ZairaDrawer() {
                                   </span>
                                   <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5">
-                                      <p className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                      <p className="truncate text-sm font-semibold text-stone-900 dark:text-zinc-100">
                                         {tool.name}
                                       </p>
                                       <span className="hidden shrink-0 text-xs text-zinc-400 sm:inline">
@@ -568,8 +568,8 @@ export default function ZairaDrawer() {
                   ))}
 
                   {loading && (
-                    <div className="inline-flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs text-zinc-500 dark:border-white/[0.08] dark:bg-[#131317] dark:text-zinc-400">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-500" />
+                    <div className="inline-flex items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs text-zinc-500 dark:border-[#1F2633] dark:bg-[#121620] dark:text-zinc-400">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-stone-700 dark:text-zinc-200" />
                       Thinking...
                     </div>
                   )}
@@ -586,8 +586,8 @@ export default function ZairaDrawer() {
               )}
             </div>
 
-            <div className="border-t border-zinc-200 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:border-white/[0.08] dark:bg-[#131317]">
-              <div className="flex items-end gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2 focus-within:border-emerald-500 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:focus-within:border-emerald-500/60">
+            <div className="border-t border-[#E2E8F0] bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:border-[#1F2633] dark:bg-[#121620]">
+              <div className="flex items-end gap-2 rounded-xl border border-[#E2E8F0] bg-zinc-50 p-2 focus-within:border-stone-900 dark:border-[#1F2633] dark:bg-[#0B0D12] dark:focus-within:border-white/[0.25]">
                 <textarea
                   ref={textareaRef}
                   rows={1}
@@ -607,7 +607,7 @@ export default function ZairaDrawer() {
                   disabled={!input.trim() || loading}
                   onClick={() => sendMessage()}
                   aria-label="Send message"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#4F46E5] text-white transition hover:bg-stone-200/70 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#6366F1] dark:text-white dark:hover:bg-[#818CF8]"
                 >
                   <SendHorizontal className="h-4 w-4" />
                 </button>

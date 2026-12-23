@@ -36,10 +36,10 @@ export default function SmartDropzone() {
         const f = e.dataTransfer.files[0];
         if (f) inspectFile(f);
       }}
-      className={`cursor-pointer rounded-xl border border-dashed px-4 py-2.5 transition ${
+      className={`cursor-pointer rounded-2xl border border-dashed px-4 py-3 transition ${
         dragging
-          ? "border-emerald-500 bg-emerald-50/70 dark:border-emerald-500/70 dark:bg-emerald-500/10"
-          : "border-zinc-300/90 bg-white hover:border-emerald-400/70 dark:border-white/[0.12] dark:bg-[#131317] dark:hover:border-emerald-500/45"
+          ? "border-stone-900 bg-stone-200/70 dark:border-zinc-100 dark:bg-white/[0.08]"
+          : "border-stone-300 bg-[#fafaf8] hover:border-stone-500 dark:border-white/[0.12] dark:bg-[#18181b] dark:hover:border-white/[0.28]"
       }`}
     >
       <input
@@ -50,10 +50,10 @@ export default function SmartDropzone() {
       />
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-stone-300/80 bg-stone-100 text-stone-700 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-zinc-300">
             <Upload className="h-3.5 w-3.5" />
           </span>
-          <p className="truncate text-sm text-zinc-700 dark:text-zinc-200">
+          <p className="truncate text-sm text-stone-700 dark:text-zinc-200">
             {fileName
               ? `${fileName} — ${matches.length} compatible tool${matches.length === 1 ? "" : "s"}`
               : "Drop a file to find matching tools"}
@@ -66,12 +66,12 @@ export default function SmartDropzone() {
               e.stopPropagation();
               reset();
             }}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-600 hover:text-zinc-900 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 hover:text-stone-950 dark:border-white/[0.1] dark:bg-[#111113] dark:text-zinc-300 dark:hover:text-zinc-50"
           >
             <X className="h-3.5 w-3.5" /> Clear
           </button>
         ) : (
-          <span className="shrink-0 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-300">
+          <span className="shrink-0 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 dark:border-white/[0.1] dark:bg-[#111113] dark:text-zinc-300">
             Browse
           </span>
         )}
@@ -79,21 +79,21 @@ export default function SmartDropzone() {
 
       {matches.length > 0 && (
         <div
-          className="mt-2.5 flex flex-wrap gap-1.5 border-t border-zinc-200 pt-2.5 dark:border-white/[0.08]"
+          className="mt-2.5 flex flex-wrap gap-1.5 border-t border-stone-200 pt-2.5 dark:border-white/[0.08]"
           onClick={(e) => e.stopPropagation()}
         >
           {matches.slice(0, 10).map((tool) => (
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-800 no-underline transition hover:border-emerald-400 dark:border-white/[0.08] dark:bg-[#0b0b0e] dark:text-zinc-200 dark:hover:border-emerald-500/50"
+              className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-800 no-underline transition hover:border-stone-500 dark:border-white/[0.1] dark:bg-[#111113] dark:text-zinc-200 dark:hover:border-white/[0.28]"
             >
               {tool.name}
-              <ArrowUpRight className="h-3 w-3 text-zinc-400" />
+              <ArrowUpRight className="h-3 w-3 text-stone-400 dark:text-zinc-500" />
             </Link>
           ))}
           {matches.length > 10 && (
-            <span className="self-center px-1 text-xs text-zinc-500">
+            <span className="self-center px-1 text-xs text-stone-500 dark:text-zinc-400">
               +{matches.length - 10} more
             </span>
           )}

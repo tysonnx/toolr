@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { ToolItem } from "@/config/tools";
 import { CATEGORY_ACCENTS, CATEGORY_LABELS } from "@/lib/categoryMeta";
+import { getPlatformBadgeLabel } from "@/lib/platform";
 import { renderToolIcon } from "@/lib/toolIcons";
 import { useLocalTools } from "@/hooks/useLocalTools";
 import ImageConverter from "@/tools/ImageConverter";
@@ -307,6 +308,17 @@ import QuadraticSolver from "@/tools/QuadraticSolver";
 import BaseConvertBulk from "@/tools/BaseConvertBulk";
 import HashCompareTool from "@/tools/HashCompareTool";
 import FileCompressor from "@/tools/FileCompressor";
+import ShareSafelyBlur from "@/tools/ShareSafelyBlur";
+import ClipboardHistory from "@/tools/ClipboardHistory";
+import DuplicateFinder from "@/tools/DuplicateFinder";
+import PasswordGenerator from "@/tools/PasswordGenerator";
+import ImageFit100Kb from "@/tools/ImageFit100Kb";
+import BatchRenameZip from "@/tools/BatchRenameZip";
+import DesktopOnlyPreview from "@/tools/DesktopOnlyPreview";
+import PdfToImages from "@/tools/PdfToImages";
+import OcrExtractText from "@/tools/OcrExtractText";
+import VideoCompressor from "@/tools/VideoCompressor";
+import VideoToGif from "@/tools/VideoToGif";
 
 
 function renderTool(slug: string) {
@@ -913,6 +925,26 @@ function renderTool(slug: string) {
       return <HashCompareTool />;
     case "file-compressor":
       return <FileCompressor />;
+    case "share-safely":
+      return <ShareSafelyBlur />;
+    case "clipboard-history":
+      return <ClipboardHistory />;
+    case "duplicate-finder":
+      return <DuplicateFinder />;
+    case "password-generator":
+      return <PasswordGenerator />;
+    case "image-fit-100kb":
+      return <ImageFit100Kb />;
+    case "batch-rename":
+      return <BatchRenameZip />;
+    case "pdf-to-images":
+      return <PdfToImages />;
+    case "ocr-extract-text":
+      return <OcrExtractText />;
+    case "video-compressor":
+      return <VideoCompressor />;
+    case "video-to-gif":
+      return <VideoToGif />;
     default:
       return null;
   }
@@ -925,24 +957,40 @@ export default function ToolRenderer({ tool }: { tool: ToolItem }) {
     pushRecent(tool.slug);
   }, [tool.slug, pushRecent]);
 
-  const content = renderTool(tool.slug);
+  const content =
+    tool.platform === "desktop" ? (
+      <DesktopOnlyPreview
+        slug={tool.slug}
+        name={tool.name}
+        description={tool.description}
+      />
+    ) : (
+      renderTool(tool.slug)
+    );
   const accent = CATEGORY_ACCENTS[tool.category];
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div className="space-y-4 border-b border-zinc-200/80 pb-5 dark:border-white/[0.08]">
+      <div className="space-y-4 border-b border-stone-200 pb-5 dark:border-white/[0.08]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 no-underline transition hover:border-zinc-300 hover:text-zinc-900 dark:border-white/[0.08] dark:bg-[#131317] dark:text-zinc-300 dark:hover:border-white/[0.16] dark:hover:text-zinc-100"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300/80 bg-[#fafaf8] px-3 py-1.5 text-sm font-medium text-stone-700 no-underline transition hover:border-stone-500 hover:text-stone-950 dark:border-white/[0.08] dark:bg-[#18181b] dark:text-zinc-300 dark:hover:border-white/[0.22] dark:hover:text-zinc-50"
           >
             <ArrowLeft className="h-4 w-4" /> Back to all tools
           </Link>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${accent.pill}`}
-          >
-            {CATEGORY_LABELS[tool.category]}
-          </span>
+          <div className="flex items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${accent.pill}`}
+            >
+              {getPlatformBadgeLabel(tool.platform)}
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${accent.pill}`}
+            >
+              {CATEGORY_LABELS[tool.category]}
+            </span>
+          </div>
         </div>
         <div className="flex items-start gap-3.5">
           <span
@@ -951,10 +999,10 @@ export default function ToolRenderer({ tool }: { tool: ToolItem }) {
             {renderToolIcon(tool, "h-5 w-5")}
           </span>
           <div className="min-w-0 space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-100">
+            <h1 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl dark:text-zinc-50">
               {tool.name}
             </h1>
-            <p className="text-sm text-zinc-500 sm:text-base dark:text-zinc-400">
+            <p className="text-sm text-stone-600 sm:text-base dark:text-zinc-400">
               {tool.description}
             </p>
           </div>
@@ -962,8 +1010,8 @@ export default function ToolRenderer({ tool }: { tool: ToolItem }) {
       </div>
 
       {content ?? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-white/[0.12]">
-          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <div className="rounded-2xl border border-dashed border-stone-300 p-12 text-center dark:border-white/[0.12]">
+          <p className="text-sm font-medium text-stone-700 dark:text-zinc-300">
             {tool.name} is not implemented yet.
           </p>
         </div>

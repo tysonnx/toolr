@@ -8,10 +8,10 @@ export default function ZairaNavButton() {
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent("toolr:open-zaira"))}
       aria-label="Ask Zaira"
-      className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/80 px-0 text-sm font-medium text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-50 sm:w-auto sm:px-3.5 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:border-emerald-500/45 dark:hover:bg-emerald-500/15"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-0 text-xs font-medium text-[#4F46E5] transition hover:border-[#4F46E5]/60 sm:w-auto sm:px-3.5 dark:border-indigo-500/25 dark:bg-indigo-500/[0.14] dark:text-[#818CF8] dark:hover:border-[#6366F1]/60"
     >
       <Sparkles className="h-3.5 w-3.5" />
-      <span className="hidden sm:inline">Ask Zaira</span>
+      <span className="hidden sm:inline">Zaira</span>
     </button>
   );
 }
